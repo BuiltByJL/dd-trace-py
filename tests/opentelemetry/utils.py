@@ -144,6 +144,7 @@ def _capture_http_requests(port, request_type=None, include_headers=False):
             pass
 
     server = ThreadingHTTPServer(("127.0.0.1", port), RequestHandler)
+    server.daemon_threads = False
     requests.port = server.server_port
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
